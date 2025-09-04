@@ -18,10 +18,26 @@ async function getFiles(dir) {
     return Array.prototype.concat(...files);
 }
 
+/**
+ * Removes all text between two specified strings (inclusive of the delimiters) from a string.
+ *
+ * @param {string} originalString The string to modify.
+ * @param {string} startString The starting delimiter.
+ * @param {string} endString The ending delimiter.
+ * @returns {string} The modified string with the text between the delimiters removed.
+ */
+function removeTextBetweenStrings(originalString, startString, endString) {
+  const escapedStart = startString.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escapedEnd = endString.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`${escapedStart}[\\s\\S]*?${escapedEnd}`, 'g');
+  return originalString.replace(regex, '');
+}
+
 async function build() {
     try {
-        // 1. Read index.html template
+        // 1. Read index.html template, and remove occurences of the redirect.
         let html = await fs.readFile('index.html', 'utf-8');
+        html=removeTextBetweenStrings(html,'<!--DEBUG-->','<!--/DEBUG-->')
 
         // 2. Bundle and minify JavaScript
         const bundle = await rollup.rollup({

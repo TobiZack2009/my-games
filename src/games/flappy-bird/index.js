@@ -252,19 +252,19 @@ export default class FlappyBird {
 
     drawStartScreen() {
         this.ctx.fillStyle = 'black';
-        this.ctx.font = '48px sans-serif';
+        this.ctx.font = '48px Georgia';
         this.ctx.textAlign = 'center';
         this.ctx.fillText('Flappy Bird', 1280 / 2, 720 / 2 - 100);
-        this.ctx.font = '24px sans-serif';
+        this.ctx.font = '24px Georgia';
         this.ctx.fillText('Press Space or Tap to Start', 1280 / 2, 720 / 2);
     }
     
     drawGameOverScreen() {
         this.ctx.fillStyle = 'black';
-        this.ctx.font = '48px sans-serif';
+        this.ctx.font = '48px Georgia';
         this.ctx.textAlign = 'center';
         this.ctx.fillText('Game Over', 1280 / 2, 720 / 2 - 100);
-        this.ctx.font = '24px sans-serif';
+        this.ctx.font = '24px Georgia';
         this.ctx.fillText(`Score: ${this.score}`, 1280 / 2, 720 / 2);
         this.ctx.fillText(`High Score: ${this.highScore}`, 1280 / 2, 720 / 2 + 40);
         this.ctx.fillText('Press Space or Tap to Restart', 1280 / 2, 720 / 2 + 80);
@@ -272,7 +272,7 @@ export default class FlappyBird {
 
     drawScore() {
         this.ctx.fillStyle = 'white';
-        this.ctx.font = '36px sans-serif';
+        this.ctx.font = '36px Georgia';
         this.ctx.textAlign = 'left';
         this.ctx.fillText(`Score: ${this.score}`, 10, 40);
         this.ctx.textAlign = 'right';

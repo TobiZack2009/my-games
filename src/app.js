@@ -2,6 +2,7 @@ import BulletHell from './games/bullet-hell/index.js';
 import createPongGame from './games/pong/index.js';
 import createMazeGame from './games/maze/maze.js';
 import FlappyBird from './games/flappy-bird/index.js';
+import createAutoRunnerGame from './games/auto-runner/index.js';
 
 const mainMenu = document.getElementById('main-menu');
 const gameCanvas = document.getElementById('game-canvas');
@@ -54,6 +55,9 @@ gameCards.forEach(card => {
       } else if (game === 'flappy-bird') {
         currentGame = new FlappyBird(gameCanvas);
         await currentGame.start();
+      } else if (game === 'auto-runner') {
+        currentGame = createAutoRunnerGame(gameCanvas);
+        currentGame.start();
       }
 
       let lastTime = 0;
